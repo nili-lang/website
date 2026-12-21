@@ -16,6 +16,8 @@ export function Water() {
   useEffect(() => {
     const el = box.current!;
     const button = seal.current!;
+    // react empties the refs before it stops the effect, and a frame can still run in between
+    const near = front.current!, far = back.current!;
     const gaze = button.querySelector<SVGGElement>("[data-gaze]")!;
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
     let width = 0, height = 0, level = 0, sealX = 0;
@@ -43,8 +45,8 @@ export function Water() {
 
     const draw = (t: number) => {
       const surface = (i: number) => level + y[i] + swell(i * STEP, t);
-      front.current!.setAttribute("d", line(0, surface));
-      back.current!.setAttribute("d", line(-16, (i) => level + y[i] * 0.4 + swell(i * STEP + 400, t * 0.7) * 1.4));
+      near.setAttribute("d", line(0, surface));
+      far.setAttribute("d", line(-16, (i) => level + y[i] * 0.4 + swell(i * STEP + 400, t * 0.7) * 1.4));
       const s = Math.min(y.length - 4, Math.max(3, Math.round(sealX / STEP)));
       const slope = (surface(s + 3) - surface(s - 3)) / (6 * STEP);
       tilt += (slope * 32 - tilt) * 0.08;
@@ -76,6 +78,7 @@ export function Water() {
     };
 
     const size = () => {
+      if (!el.clientWidth) return;
       width = el.clientWidth;
       height = el.clientHeight;
       const narrow = width < 860;

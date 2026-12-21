@@ -7,13 +7,14 @@ export function DeepEyes() {
   const svg = useRef<SVGSVGElement>(null);
   useEffect(() => {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const el = svg.current!;
     const move = (e: PointerEvent) => {
-      const r = svg.current!.getBoundingClientRect();
+      const r = el.getBoundingClientRect();
       if (r.bottom < 0 || r.top > innerHeight) return;
       const x = e.clientX - (r.left + r.width / 2), y = e.clientY - (r.top + r.height / 2);
       const far = Math.hypot(x, y) || 1, reach = Math.min(1, far / 260) * 8;
-      svg.current!.style.setProperty("--x", `${(x / far) * reach}px`);
-      svg.current!.style.setProperty("--y", `${(y / far) * reach}px`);
+      el.style.setProperty("--x", `${(x / far) * reach}px`);
+      el.style.setProperty("--y", `${(y / far) * reach}px`);
     };
     addEventListener("pointermove", move, { passive: true });
     return () => removeEventListener("pointermove", move);
