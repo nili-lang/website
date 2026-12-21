@@ -5,7 +5,7 @@ import { SealHead } from "@/components/seal";
 import { Search } from "@/components/search";
 import "./globals.css";
 
-const sans = Parkinsans({ subsets: ["latin", "latin-ext"], variable: "--sans" });
+const sans = Parkinsans({ subsets: ["latin", "latin-ext"], variable: "--sans", adjustFontFallback: false });
 const mono = Reddit_Mono({ subsets: ["latin", "latin-ext"], variable: "--mono" });
 
 const host = process.env.VERCEL_PROJECT_PRODUCTION_URL;
