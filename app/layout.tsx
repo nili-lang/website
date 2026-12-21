@@ -8,12 +8,11 @@ import "./globals.css";
 const sans = Parkinsans({ subsets: ["latin", "latin-ext"], variable: "--sans", adjustFontFallback: false });
 const mono = Reddit_Mono({ subsets: ["latin", "latin-ext"], variable: "--mono" });
 
-const host = process.env.VERCEL_PROJECT_PRODUCTION_URL;
 const description =
   "Nili is a small, statically typed language that compiles to native code. Memory safe without a garbage collector and without lifetimes.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(host ? `https://${host}` : "http://localhost:3000"),
+  metadataBase: new URL("https://www.nili-lang.org"),
   title: { default: "Nili, memory safety from a single rule", template: "%s, Nili" },
   description,
   openGraph: { siteName: "Nili", type: "website", description },
