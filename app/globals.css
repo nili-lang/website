@@ -163,6 +163,8 @@ button { cursor: pointer; }
 .track .mark { height: 100%; }
 .bench figcaption { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem clamp(2rem, 5vw, 5rem); margin-top: 2rem; color: var(--ice); font-size: 1rem; }
 
+.clip { display: block; width: 100%; height: auto; border-radius: 1.25rem; background: var(--floor); }
+
 .floor { align-items: start; }
 .floor .lead { position: sticky; top: 3rem; }
 .last { position: relative; padding-bottom: 9rem; overflow: hidden; }

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Clip } from "@/components/clip";
 import { DeepEyes } from "@/components/deep-eyes";
 import { Mistakes } from "@/components/mistakes";
 import { Undo } from "@/components/undo";
@@ -115,6 +116,24 @@ export default async function Home() {
               </p>
             </figcaption>
           </figure>
+        </section>
+
+        <section className="wide pair flip" id="built-with-nili">
+          <div className="lead">
+            <h2>Built with Nili</h2>
+            <p>
+              Nili Dive is a game for the terminal. You are a seal, you catch fish, and you have to be back up before
+              your air runs out. When a dive goes wrong, one key plays the last four seconds backwards.
+            </p>
+            <a className="quiet" href="https://github.com/tuna4ll/nilidive">Play Nili Dive</a>
+            <p>
+              Made something yourself?{" "}
+              <a href="https://github.com/nili-lang/nili/issues/new?title=Built+with+Nili">Tell us about it</a>, and it
+              can go here too.
+            </p>
+          </div>
+          <Clip src="/nili-dive.mp4" poster="/nili-dive.webp" width={720} height={480}
+            label="Nili Dive in a terminal: a white seal dives after fish, time runs backwards for a moment, and it swims back up" />
         </section>
 
         <section className="wide pair floor">
