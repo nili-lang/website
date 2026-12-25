@@ -27,7 +27,7 @@ export function Playground() {
   const [input, setInput] = useState("");
   const [output, setOutput] = useState("");
   const [state, setState] = useState<State>("loading");
-  const [status, setStatus] = useState("Loading the compiler, 0.7 MB");
+  const [status, setStatus] = useState("Loading the compiler, 0.9 MB");
   const [shared, setShared] = useState("");
   const worker = useRef<Worker>(null);
   const compiler = useRef<WebAssembly.Module>(undefined);
