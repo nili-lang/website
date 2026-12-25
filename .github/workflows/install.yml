@@ -1,0 +1,52 @@
+name: install
+# the install scripts on real systems, once by themselves and once over the nili they just installed
+on:
+  push:
+    paths: ["public/install.*", ".github/workflows/install.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  unix:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sh < public/install.sh
+          sh < public/install.sh
+          export PATH="$HOME/.local/bin:$PATH"
+          cd "$(mktemp -d)" && nili new hello && cd hello && nili run
+
+  windows:
+    strategy:
+      fail-fast: false
+      matrix:
+        # powershell is the old one every windows has
+        shell: [powershell, pwsh]
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: ${{ matrix.shell }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          $before = [Microsoft.Win32.Registry]::CurrentUser.OpenSubKey('Environment').GetValue('Path', '', 'DoNotExpandEnvironmentNames')
+          Get-Content public/install.ps1 -Raw | Invoke-Expression
+          Get-Content public/install.ps1 -Raw | Invoke-Expression
+          $after = [Microsoft.Win32.Registry]::CurrentUser.OpenSubKey('Environment').GetValue('Path', '', 'DoNotExpandEnvironmentNames')
+          "before: $before"
+          "after:  $after"
+          if (-not $after.StartsWith($before.TrimEnd(';'))) { throw 'the old PATH is gone' }
+          if (@($after -split ';' | Where-Object { $_ -like '*Programs\nili' }).Count -ne 1) { throw 'nili is not on the PATH once' }
+          Get-ChildItem "$env:LOCALAPPDATA\Programs\nili"
+          Set-Location $env:RUNNER_TEMP
+          nili new hello
+          Set-Location hello
+          nili run
+          exit $LASTEXITCODE

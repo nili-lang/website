@@ -8,35 +8,45 @@ export const metadata: Metadata = { title: "Install" };
 
 export default async function Install() {
   const tag = await latestTag();
-  const file = (system: string) => `https://github.com/nili-lang/nili/releases/download/${tag}/nili-${tag}-${system}`;
-  const unix = (system: string) =>
-    `mkdir -p ~/.local/bin && curl -fsSL ${file(system)}.tar.gz | tar xz -C ~/.local/bin --strip-components 1`;
+  const releases = "https://github.com/nili-lang/nili/releases";
   return (
     <div className="contents install">
       <h1>Install Nili {tag}</h1>
-      <p>Nili is one file. It needs no C compiler and no LLVM, only a place on your <code>PATH</code>.</p>
+      <p>One command, one file. It needs no C compiler and no LLVM.</p>
 
-      <h2>Linux, x86_64</h2>
-      <Command text={unix("linux-x86_64")} />
-      <h2>macOS, Apple silicon</h2>
-      <Command text={unix("macos-arm64")} />
-      <p>Both put <code>nili</code> into <code>~/.local/bin</code>. Add that to your <code>PATH</code> if it isn&apos;t there yet.</p>
-      <h2>Windows, x86_64</h2>
+      <h2>Linux and macOS</h2>
+      <Command text="curl -fsSL https://www.nili-lang.org/install.sh | sh" />
       <p>
-        Download <a href={`${file("windows-x86_64")}.zip`}>nili-{tag}-windows-x86_64.zip</a>, unpack it and put the
-        folder with <code>nili.exe</code> on your <code>PATH</code>.
+        This puts <code>nili</code> into <code>~/.local/bin</code> and adds that to your <code>PATH</code> if it isn&apos;t
+        there yet. It runs on Linux with x86_64 and on Macs with Apple silicon.
       </p>
-      <h2>Anything else</h2>
+
+      <h2>Windows</h2>
+      <Command text="irm https://www.nili-lang.org/install.ps1 | iex" />
       <p>
-        <a href="https://github.com/nili-lang/nili#build-from-source">Build it from source</a> with clang and LLVM.
-        Checksums and older versions are on the <a href="https://github.com/nili-lang/nili/releases">releases page</a>.
+        Type this into PowerShell. It puts <code>nili.exe</code> into <code>%LOCALAPPDATA%\Programs\nili</code> and adds
+        that to your <code>PATH</code>.
       </p>
 
       <h2>Check that it works</h2>
-      <Command text={`echo 'func main() { print("hello"); }' > hello.nili && nili run hello.nili`} />
+      <Command text="nili new hello" />
       <p>
-        Next, <Link href="/book/getting-started">write your first program</Link> or{" "}
+        That makes a small project. Go into <code>hello</code> and type <code>nili run</code>. After that,{" "}
+        <Link href="/book/getting-started">write your first program</Link> or{" "}
         <Link href="/docs/the-compiler">set up your editor</Link>.
+      </p>
+
+      <h2>Update or remove it</h2>
+      <p>
+        The same command updates Nili to the newest release. To remove it, delete the one file it installed.
+      </p>
+
+      <h2>Without the script</h2>
+      <p>
+        You can read it first: <a href="/install.sh">install.sh</a> and <a href="/install.ps1">install.ps1</a>. Set{" "}
+        <code>NILI_INSTALL</code> to choose another folder and <code>NILI_VERSION</code> to choose another release. The
+        archives it downloads are on the <a href={releases}>releases page</a>, and for other systems you can{" "}
+        <a href="https://github.com/nili-lang/nili/blob/main/docs/building.md">build Nili from source</a>.
       </p>
     </div>
   );
