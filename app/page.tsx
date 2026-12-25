@@ -41,6 +41,7 @@ export default async function Home() {
               Change what you like inside <code>undo</code>. If an error leaves the block, everything it changed goes
               back, also in the functions it called. Send more than Linus has and watch.
             </p>
+            <Link className="quiet" href="/play">Change this program and run it</Link>
           </div>
           <Undo lines={SEND.split("\n").map(highlightNili)} />
         </section>

@@ -31,6 +31,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           <nav aria-label="Main">
             <Link href="/docs">Guide</Link>
             <Link href="/book">Book</Link>
+            <Link href="/play">Play</Link>
             <Link href="/install">Install</Link>
             <a href="https://github.com/nili-lang/nili">GitHub</a>
           </nav>
