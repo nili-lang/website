@@ -18,7 +18,7 @@ export default async function Install() {
       <Command text="curl -fsSL https://www.nili-lang.org/install.sh | sh" />
       <p>
         This puts <code>nili</code> into <code>~/.local/bin</code> and adds that to your <code>PATH</code> if it isn&apos;t
-        there yet. It runs on Linux with x86_64 and on Macs with Apple silicon.
+        there yet. It runs on Linux with x86_64 or ARM and on Macs with Apple silicon.
       </p>
 
       <h2>Windows</h2>

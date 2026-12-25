@@ -36,6 +36,7 @@ main() {
     fi
     case "$os $arch" in
         "Linux x86_64" | "Linux amd64") system=linux-x86_64 ;;
+        "Linux aarch64" | "Linux arm64") system=linux-arm64 ;;
         "Darwin arm64") system=macos-arm64 ;;
         *) fail "there is no release for $os on $arch, $repo/blob/main/docs/building.md says how to build it" ;;
     esac
