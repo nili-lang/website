@@ -109,14 +109,14 @@ extern func kmain() {
 
 // median milliseconds of bench/run.py: ryzen 5 3600, linux, gcc -O2, rustc -C opt-level=3, nili build
 export const BENCH: { name: string; what: string; nili: number; c: number; rust: number }[] = [
-  { name: "strings", what: "building text", nili: 91.6, c: 231.9, rust: 95.5 },
-  { name: "sort", what: "sorting numbers", nili: 89.0, c: 219.1, rust: 59.5 },
-  { name: "matmul", what: "multiplying matrices", nili: 28.4, c: 33.9, rust: 30.6 },
-  { name: "push", what: "growing a list", nili: 90.2, c: 92.0, rust: 113.6 },
-  { name: "nbody", what: "moving planets", nili: 354.7, c: 340.3, rust: 237.2 },
-  { name: "trees", what: "many small allocations", nili: 1834.8, c: 1652.9, rust: 1861.7 },
-  { name: "sieve", what: "finding primes", nili: 84.7, c: 71.4, rust: 77.4 },
-  { name: "map", what: "a hash map", nili: 244.7, c: 171.6, rust: 197.5 },
-  { name: "sum", what: "adding up a list", nili: 112.4, c: 60.6, rust: 85.3 },
-  { name: "fib", what: "calling itself", nili: 44.3, c: 14.7, rust: 25.4 },
+  { name: "sort", what: "sorting numbers", nili: 63.9, c: 224.1, rust: 58.4 },
+  { name: "trees", what: "many small allocations", nili: 495.8, c: 1622.8, rust: 1853.1 },
+  { name: "strings", what: "building text", nili: 90.1, c: 230.8, rust: 94.6 },
+  { name: "nbody", what: "moving planets", nili: 229.2, c: 347.4, rust: 238.9 },
+  { name: "matmul", what: "multiplying matrices", nili: 29.0, c: 33.4, rust: 30.8 },
+  { name: "push", what: "growing a list", nili: 81.8, c: 82.8, rust: 107.1 },
+  { name: "map", what: "a hash map", nili: 162.8, c: 159.2, rust: 195.4 },
+  { name: "sieve", what: "finding primes", nili: 86.4, c: 75.1, rust: 72.9 },
+  { name: "sum", what: "adding up a list", nili: 94.1, c: 59.5, rust: 85.8 },
+  { name: "fib", what: "calling itself", nili: 27.3, c: 13.9, rust: 25.9 },
 ];

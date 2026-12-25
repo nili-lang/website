@@ -10,7 +10,7 @@ import { highlightNili, highlightOutput } from "@/lib/highlight";
 
 export const revalidate = 3600;
 
-const MOST = 3.2; // the right end of the benchmark scale, times c
+const MOST = 2.2; // the right end of the benchmark scale, times c
 const place = (ratio: number) => `${(ratio / MOST) * 100}%`;
 const times = (ratio: number) => `${ratio.toFixed(2)}×`;
 
@@ -105,13 +105,13 @@ export default async function Home() {
             </table>
             <figcaption>
               <p>
-                Strings and sort beat C because Nili brings its own, and the C versions use what libc has. Fib is the
-                other way round: checking every sum for overflow costs it about 40%, and gcc unrolls the calls further
-                than LLVM does. Without the checks Nili and clang are level there.
+                Strings, sort and trees beat C because Nili brings its own, and the C versions use what libc has. In
+                sum and fib gcc does better than LLVM, which Nili and Rust both use, and Nili also checks every sum for
+                overflow.
               </p>
               <p>
                 Median times on a Ryzen 5 3600 with Linux, <code>gcc -O2</code>, <code>rustc -C opt-level=3</code> and
-                a plain <code>nili build</code> of 0.5.0.{" "}
+                a plain <code>nili build</code> of 0.7.1.{" "}
                 <a href="https://github.com/nili-lang/nili/tree/main/bench">Run them yourself</a>.
               </p>
             </figcaption>
