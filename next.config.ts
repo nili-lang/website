@@ -4,6 +4,8 @@ import type { NextConfig } from "next";
 const config: NextConfig = {
   agentRules: false,
   experimental: { agentUpgrade: false },
+  // read while it runs, so the build can't see that they are needed
+  outputFileTracingIncludes: { "/api/discord": ["./public/play/nili.*", "./lib/run-worker.mjs"] },
   // not permanent, so a new invite can take its place
   redirects: async () => [{ source: "/discord", destination: "https://discord.gg/aaQQxcVd9", permanent: false }],
   // as text a browser shows them instead of saving them, and every powershell reads the one for windows as a string
