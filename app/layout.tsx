@@ -34,6 +34,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             <Link href="/play">Play</Link>
             <Link href="/install">Install</Link>
             <a href="https://github.com/nili-lang/nili">GitHub</a>
+            <a href="/discord">Discord</a>
           </nav>
           <Search />
         </header>

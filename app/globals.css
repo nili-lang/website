@@ -287,7 +287,7 @@ body:has(.contents, .reader) { background: var(--snow); }
 
 @media (max-width: 44rem) {
   .top { gap: 0.25rem 1.1rem; flex-wrap: wrap; padding-block: 0.9rem; }
-  .top nav { order: 3; width: 100%; margin: 0; gap: 1.4rem; }
+  .top nav { order: 3; width: 100%; margin: 0; gap: 0.3rem; justify-content: space-between; font-size: 0.92rem; }
   .search-open { margin-left: auto; }
   .search-open kbd { display: none; }
   .search-open { padding-right: 1.1rem; }
