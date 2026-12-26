@@ -32,8 +32,15 @@ export default async function Install() {
       <Command text="nili new hello" />
       <p>
         That makes a small project. Go into <code>hello</code> and type <code>nili run</code>. After that,{" "}
-        <Link href="/book/getting-started">write your first program</Link> or{" "}
-        <Link href="/docs/the-compiler">set up your editor</Link>.
+        <Link href="/book/getting-started">write your first program</Link>.
+      </p>
+
+      <h2>Your editor</h2>
+      <p>
+        In VS Code, search for <code>nili</code> in the extensions, or get it from the{" "}
+        <a href="https://marketplace.visualstudio.com/items?itemName=nili-lang.nili">marketplace</a>. It colors the code, shows
+        errors as you type and has a run button. For Neovim and others,{" "}
+        <Link href="/docs/the-compiler">see how to set them up</Link>.
       </p>
 
       <h2>Update or remove it</h2>
