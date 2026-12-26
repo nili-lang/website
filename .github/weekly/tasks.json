@@ -1,0 +1,22 @@
+[
+  ["FizzBuzz, but short", "Print 1 to 15. Fizz for what 3 divides, Buzz for 5, FizzBuzz for both.\nThe shortest one wins."],
+  ["A pyramid", "Print this, for any height:\n```\n    *\n   ***\n  *****\n *******\n*********\n```"],
+  ["The same backwards", "Is a text the same from both ends? Leave the spaces out.\n`a nut for a jar of tuna` is `true`."],
+  ["Count the words", "Count each word in `seal fish seal ice fish seal` and print them in order.\n```\nfish 2\nice 1\nseal 3\n```"],
+  ["Primes", "Print every prime below 50. The last one is 47.\nHow far do you get below 8 seconds?"],
+  ["A secret message", "Every letter here was moved 3 places forward. What does it say?\n`Khoor, vhdo!`"],
+  ["Roman numbers", "Turn a number into a roman one. `1994` is `MCMXCIV`."],
+  ["3n + 1", "Halve an even number, make an odd one `3n + 1`, until you are at 1.\nHow many steps does 27 take? Which number below 1000 takes the most?"],
+  ["Brackets", "Does every bracket close in the right order?\n`([])[]` does, `([)]` does not."],
+  ["Pascal's triangle", "Each number is the sum of the two above it. Print the first 6 rows, the last is `1 5 10 10 5 1`."],
+  ["A triangle out of nothing", "Start with one `#` in a row of dots. In the next row a place is `#` when exactly one of its two neighbours was.\nPrint 16 rows and look at it."],
+  ["Take it back", "Write a bank that sends fish from one seal to another. When the first has too few, nobody's fish may change.\n`undo` is made for this: https://www.nili-lang.org/book/errors"],
+  ["Sort it yourself", "Sort `[5, 3, 9, 1, 7]` without `sort`. Any way you like, the strangest one wins."],
+  ["Make it smaller", "`aaabccdddd` becomes `3a1b2c4d`. Then write the way back."],
+  ["Game of life", "A cell with 3 neighbours lives, one with 2 stays as it is, any other is empty. Start with this and print 4 steps:\n```\n.#.\n..#\n###\n```"],
+  ["Draw the Mandelbrot set", "With text, in at most 40 columns. The prettiest one wins."],
+  ["Out of the maze", "What is the shortest way from S to F? `#` is a wall.\n```\nS.#.....\n..#.##..\n.##..#..\n....##.F\n```\nIt is 16 steps, make your program find that."],
+  ["A calculator", "Read `3 4 + 2 *` from left to right: numbers wait, a sign takes the last two. It is 14."],
+  ["Eight queens", "In how many ways can 8 queens stand on a chess board so that none can take another?"],
+  ["Draw a seal", "With text, and with as little code as you can. The seal picks the winner."]
+]

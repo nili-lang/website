@@ -1,0 +1,19 @@
+name: weekly task
+
+on:
+  schedule:
+    # mondays, 18:07 in turkey
+    - cron: "7 15 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node .github/weekly/post.mjs
+        env:
+          DISCORD_WEEKLY: ${{ secrets.DISCORD_WEEKLY }}
