@@ -32,6 +32,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             <Link href="/docs">Guide</Link>
             <Link href="/book">Book</Link>
             <Link href="/play">Play</Link>
+            <Link href="/packages">Packages</Link>
             <Link href="/install">Install</Link>
             <a href="https://github.com/nili-lang/nili">GitHub</a>
             <a href="/discord">Discord</a>

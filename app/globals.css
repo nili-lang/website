@@ -193,6 +193,14 @@ body:has(.contents, .reader) { background: var(--snow); }
 .command button:hover { background: var(--seal); }
 .command :focus-visible { outline-offset: -4px; }
 
+.packages section { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 1.5rem clamp(2rem, 5vw, 4.5rem); align-items: start; margin-top: 4rem; scroll-margin-top: 2rem; }
+.packages section h2 { font-size: clamp(1.7rem, 2.6vw, 2.2rem); margin: 0; }
+.packages section p { margin-top: 0.75rem; }
+.packages .command { margin-top: 1.25rem; }
+.packages .command button { width: 5rem; }
+.packages pre { background: var(--ink); color: #eef1ff; border-radius: 1rem; padding: 1.15rem 1.4rem; font-size: 0.85rem; line-height: 1.7; overflow: auto; max-height: 34rem; }
+.packages section div pre { margin-top: 0.75rem; }
+
 /* the playground */
 
 .contents.play { padding-top: 7rem; padding-bottom: 4rem; }
@@ -269,7 +277,7 @@ body:has(.contents, .reader) { background: var(--snow); }
 .search p { padding: 0 1.5rem 1.25rem; }
 
 @media (max-width: 60rem) {
-  .pair, .flip, .undo, .mistakes, .bench figcaption { grid-template-columns: minmax(0, 1fr); }
+  .pair, .flip, .undo, .mistakes, .bench figcaption, .packages section { grid-template-columns: minmax(0, 1fr); }
   .flip .lead { order: 0; }
   .floor .lead { position: static; }
   .reader { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; padding-top: 6.5rem; }
@@ -309,11 +317,17 @@ body:has(.contents, .reader) { background: var(--snow); }
   .bench th, .bench td { width: 3.6rem; font-size: 0.92rem; }
 }
 
+/* seven links are too many for a small phone */
+@media (max-width: 27rem) {
+  .top nav { font-size: 0.87rem; }
+  .top nav a[href^="https://github.com"] { display: none; }
+}
+
 @media (prefers-color-scheme: dark) {
   body:has(.contents, .reader) { background: var(--ink); color: #e6ebff; --ice: #242c66; }
   body:has(.contents, .reader) :is(.side > p span, .search li small, .search li span) { color: #aab6ee; }
   .prose div :is(p, li, td) a { color: #a9b9fa; }
-  .prose pre, .command, .editor { background: var(--floor); }
+  .prose pre, .packages pre, .command, .editor { background: var(--floor); }
   .result { background: #0d1030; }
   .play .button { background: #fff; color: var(--ink); }
   .prose :is(th, td) { border-color: #2f3877; }

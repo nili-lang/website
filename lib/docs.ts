@@ -7,7 +7,7 @@ const HOUR = { next: { revalidate: 3600 } };
 
 export type Page = { slug: string; title: string; href: string; source: string; markdown: string };
 
-async function text(url: string): Promise<string> {
+export async function text(url: string): Promise<string> {
   const res = await fetch(url, HOUR);
   if (!res.ok) throw new Error(`${url} answered ${res.status}`);
   return res.text();
