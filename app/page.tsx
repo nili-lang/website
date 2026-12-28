@@ -22,8 +22,8 @@ export default async function Home() {
         <div className="pitch">
           <h1>Memory safety from a single rule</h1>
           <p>
-            A reference only lives for the call it is passed to. That leaves no garbage collector to run and no
-            lifetimes to write, just a small language that compiles to fast native code.
+            A reference can&apos;t outlive what it looks at. That leaves no garbage collector to run and no lifetimes to
+            write, just a small language that compiles to fast native code.
           </p>
           <div className="actions">
             <Link className="button" href="/install">Install {tag}</Link>
