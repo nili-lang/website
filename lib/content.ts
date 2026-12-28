@@ -24,7 +24,7 @@ export const MISTAKES = [
   },
   {
     name: "Changed while borrowed",
-    about: "References end with the call, so two of them can only clash inside one. The checker never has to look further.",
+    about: "One call can change a value or look at it, not both. So nothing changes behind the back of a reference.",
     code: `struct Point { x: int, y: int }
 
 impl Point {
