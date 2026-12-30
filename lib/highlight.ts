@@ -7,7 +7,7 @@ const KEYWORDS = new Set(
   "func mut self return if else while for in match struct enum impl trait import pub extern defer break continue true false packed".split(" "),
 );
 const TYPES = new Set(
-  "int uint i8 i16 i32 i64 u8 u16 u32 u64 float f32 f64 bool char str".split(" "),
+  "int uint i8 i16 i32 i64 i128 u8 u16 u32 u64 u128 float f32 f64 bool char str".split(" "),
 );
 
 // these are only words of the language in front of something, everywhere else they are names
