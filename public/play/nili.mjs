@@ -5,6 +5,11 @@ class Exit {
     constructor(code) { this.code = code; }
 }
 
+// a panic on its way to the nili_try it ends
+class Jump {
+    constructor(at) { this.at = at; }
+}
+
 const errors = { 2: "No such file or directory", 17: "File exists", 20: "Not a directory", 21: "Is a directory", 38: "Function not implemented", 39: "Directory not empty" };
 const decoder = new TextDecoder();
 const encoder = new TextEncoder();
@@ -106,6 +111,7 @@ export async function run(module, { args = [], env: given = {}, files = new Map(
         strtol: at => parseInt(text(at)) || 0,
         clock: () => Math.floor(performance.now() * 1000),
         nili_web_now: () => Date.now(),
+        nili_web_ticks: () => Math.floor(performance.now() * 1e6),
         nili_web_seek(file, at, how) {
             const f = open.get(file);
             const to = at + [0, f.at, f.length][how];
@@ -141,6 +147,23 @@ export async function run(module, { args = [], env: given = {}, files = new Map(
         },
         getchar: () => read < stdin.length ? stdin[read++] : -1,
         exit(code) { throw new Exit(code & 255); },
+        nili_web_random(at, count) {
+            // it gives 65536 bytes at most at once
+            for (let i = 0; i < count; i += 65536) crypto.getRandomValues(memory().subarray(at + i, at + Math.min(count, i + 65536)));
+        },
+        nili_try_at(at, run, arg) {
+            const { stack, table } = instance.exports;
+            const before = stack.value;
+            try {
+                table.get(run)(BigInt(arg));
+                return 0;
+            } catch (e) {
+                if (!(e instanceof Jump) || e.at != at) throw e;
+                stack.value = before;
+                return 1;
+            }
+        },
+        nili_jump(at) { throw new Jump(at); },
         access: at => files.has(name(at)) || is_dir(name(at)) ? 0 : fail(2),
         mkdir(at) {
             const path = name(at);
