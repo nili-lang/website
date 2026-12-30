@@ -22,7 +22,8 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
 
 export default async function PackagePage(props: Props) {
   const p = await find(props);
-  const { setup, example } = await usage(p);
+  const { program, setup, example } = await usage(p);
+  const command = p.name.replaceAll("_", "-");
   return (
     <div className="contents install package">
       <p className="back"><Link href="/packages">All packages</Link></p>
@@ -32,11 +33,24 @@ export default async function PackagePage(props: Props) {
         Version {p.version} by {p.owner}, {p.license} license. <a href={p.url}>Code and how to use it</a>
       </p>
 
-      <h2>Add it</h2>
-      <Command text={`nili add ${p.name}`} />
-      <p>
-        Type this in the folder with your <code>nili.toml</code>. <code>nili new hello</code> makes a project if you have none.
-      </p>
+      {program ? (
+        <>
+          <h2>Install it</h2>
+          <Command text={`nili install ${command}`} />
+          <p>
+            This builds the program on your computer and puts it next to <code>nili</code>. <code>nili uninstall {command}</code>{" "}
+            takes it away again.
+          </p>
+        </>
+      ) : (
+        <>
+          <h2>Add it</h2>
+          <Command text={`nili add ${p.name}`} />
+          <p>
+            Type this in the folder with your <code>nili.toml</code>. <code>nili new hello</code> makes a project if you have none.
+          </p>
+        </>
+      )}
       {setup && (
         <>
           <p>
@@ -56,7 +70,11 @@ export default async function PackagePage(props: Props) {
       <h2>Is it safe?</h2>
       <p>
         Somebody looked at this version before it was listed, but nobody promises that it is safe.{" "}
-        <code>nili caps main.nili</code> shows what your program can touch with it, like files or the network.
+        {program ? (
+          <><code>nili install</code> says what it can touch, like files or the network.</>
+        ) : (
+          <><code>nili caps main.nili</code> shows what your program can touch with it, like files or the network.</>
+        )}
       </p>
     </div>
   );

@@ -24,12 +24,14 @@ async function one(name: string): Promise<Package> {
   };
 }
 
-// what the readme says to put into nili.toml, and its first program
-export async function usage(p: Package): Promise<{ setup?: string; example?: string }> {
+// whether it is a program to install or a library, then what the readme says to put into nili.toml, and its first program
+export async function usage(p: Package): Promise<{ program?: boolean; setup?: string; example?: string }> {
   const repo = p.url.match(/^https:\/\/github\.com\/([\w.-]+\/[\w.-]+?)(?:\.git)?$/)?.[1];
   if (!repo) return {};
   // of the commit somebody looked at, not of whatever is there today
-  const readme = await text(`https://raw.githubusercontent.com/${repo}/${p.commit}/README.md`).catch(() => "");
+  const file = (name: string) => text(`https://raw.githubusercontent.com/${repo}/${p.commit}/${name}`).catch(() => "");
+  const [readme, main, module] = await Promise.all([file("README.md"), file("main.nili"), file(`${p.name}.nili`)]);
+  if (main && !module) return { program: true };
   const block = (lang: string) => readme.match(new RegExp("^```" + lang + "\\n([^]*?)^```", "m"))?.[1].trimEnd();
   const example = block("nili");
   // some show an older name or something that isn't a program

@@ -14,7 +14,7 @@ export default async function Packages() {
     <div className="contents packages">
       <h1>Packages</h1>
       <p>
-        Add one to your project with <code>nili add</code> and its name.{" "}
+        Add one to your project with <code>nili add</code> and its name, or get a program with <code>nili install</code>.{" "}
         <a href="https://github.com/nili-lang/packages#add-yours">Publish yours</a>
       </p>
       <PackageList all={all} />
